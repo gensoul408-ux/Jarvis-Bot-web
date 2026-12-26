@@ -22,7 +22,7 @@
         <span>Jarvis Bot</span>
       </a>
 
-      <!-- Botón menú móvil -->
+      <!-- Botón hamburguesa para móviles -->
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
         <i class="fa-solid fa-bars"></i>
       </button>
@@ -32,7 +32,7 @@
         <a href="#funciones" class="nav-item"><i class="fa-solid fa-terminal"></i> Comandos</a>
         <a href="https://discord.gg/Pf8ujnPgMc" target="_blank" rel="noopener noreferrer" class="nav-item"><i class="fa-solid fa-headset"></i> Soporte</a>
         <a href="https://discord.com/oauth2/authorize?client_id=1584582549244616967&permissions=964220541952&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener noreferrer" class="nav-item"><i class="fa-solid fa-link"></i> Invitar</a>
-        
+
         <!-- Menú desplegable de Políticas -->
         <div class="dropdown">
           <button class="nav-item dropdown-btn" id="policiesBtn" type="button" aria-expanded="false">
@@ -55,9 +55,9 @@
     </div>
   </header>
 
-  <!-- Sección principal (Hero) -->
+  <!-- Contenido principal -->
   <main id="inicio" class="hero">
-    <section class="hero-content">
+    <section class="hero-content reveal">
       <div class="hero-text">
         <div class="status-badge">
           <span class="dot"></span> Asistente inteligente para Discord
@@ -78,44 +78,47 @@
         </div>
       </div>
 
-      <!-- Ilustración del bot -->
+      <!-- Ilustración animada del robot -->
       <div class="hero-visual">
         <div class="glow-circle"></div>
-        <div class="bot-bubble">
-          <div class="orbit"></div>
-          <div class="signal-waves">
-            <span></span>
-            <span></span>
-          </div>
-          <div class="bot-face">
-            <div class="antenna left"></div>
-            <div class="antenna right"></div>
-            <div class="ear left"></div>
-            <div class="ear right"></div>
-            <div class="eyes">
-              <span class="eye"></span>
-              <span class="eye"></span>
+        <div class="bot-float">
+          <div class="bot-bubble">
+            <div class="orbit"></div>
+            <div class="signal-waves">
+              <span></span>
+              <span></span>
             </div>
+            <div class="bot-face">
+              <div class="antenna left"></div>
+              <div class="antenna right"></div>
+              <div class="ear left"></div>
+              <div class="ear right"></div>
+              <div class="eyes">
+                <span class="eye"></span>
+                <span class="eye"></span>
+              </div>
+            </div>
+            <i class="fa-solid fa-star spark spark-1"></i>
+            <i class="fa-solid fa-star spark spark-2"></i>
+            <i class="fa-solid fa-star spark spark-3"></i>
           </div>
-          <i class="fa-solid fa-star spark spark-1"></i>
-          <i class="fa-solid fa-star spark spark-2"></i>
-          <i class="fa-solid fa-star spark spark-3"></i>
         </div>
       </div>
     </section>
 
     <!-- Tarjetas de características -->
-    <section id="funciones" class="features-section">
+    <section id="funciones" class="features-section reveal">
       <div class="section-header">
         <h2>Todo lo que tu servidor necesita</h2>
         <p>Diseñado para responder rápido, sonar claro y mantenerse estable.</p>
+        <span class="header-line"></span>
       </div>
 
       <div class="features-grid">
         <article class="feature-card">
           <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
           <h3>Respuestas rápidas</h3>
-          <p>Obtén respuestas al instante sin interrumpir la conversación.</p>
+          <p>Obtén respuestas al instante, sin interrumpir la conversación.</p>
         </article>
 
         <article class="feature-card">
@@ -133,17 +136,23 @@
         <article class="feature-card">
           <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
           <h3>Seguro y confiable</h3>
-          <p>Tu servidor en buenas manos con permisos claros y transparentes.</p>
+          <p>Tu servidor en buenas manos, con permisos claros y transparentes.</p>
         </article>
       </div>
     </section>
 
-    <!-- Sección de políticas en página principal -->
-    <section id="politicas" class="policies-section">
+    <!-- Sección de transparencia y términos -->
+    <section id="politicas" class="policies-section reveal">
       <div class="policies-card">
-        <div class="policies-info">
-          <h3>Transparencia y términos</h3>
-          <p>Consulta cómo funciona Jarvis Bot y el uso de la información en nuestros documentos oficiales.</p>
+        <div class="policies-main">
+          <div class="policies-icon">
+            <i class="fa-solid fa-shield-check"></i>
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div class="policies-info">
+            <h3>Transparencia y términos</h3>
+            <p>Consulta cómo funciona Jarvis Bot y el uso de la información en nuestros documentos oficiales.</p>
+          </div>
         </div>
         <div class="policies-actions">
           <a href="https://gensoul408-ux.github.io/Jarvis-Bot-Terms/privacidad.html" target="_blank" rel="noopener noreferrer" class="btn-secondary">
@@ -161,12 +170,12 @@
   <footer class="footer">
     <div class="footer-container">
       <div class="footer-brand">
-        <div class="brand">
+        <a href="#inicio" class="brand">
           <div class="brand-icon small">
             <i class="fa-solid fa-robot"></i>
           </div>
           <span>Jarvis Bot</span>
-        </div>
+        </a>
         <p>Hecho para la comunidad de Discord.</p>
       </div>
 
@@ -193,12 +202,12 @@
   </footer>
 
   <script>
-    // Menú móvil
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
     const policiesBtn = document.getElementById('policiesBtn');
     const policiesMenu = document.getElementById('policiesMenu');
 
+    // Menú hamburguesa móvil
     menuToggle.addEventListener('click', () => {
       const isOpen = navLinks.classList.toggle('open');
       menuToggle.setAttribute('aria-expanded', isOpen);
@@ -207,7 +216,7 @@
         : '<i class="fa-solid fa-bars"></i>';
     });
 
-    // Menú desplegable de Políticas
+    // Desplegable de Políticas
     policiesBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       const isOpen = policiesMenu.classList.toggle('show');
@@ -227,6 +236,18 @@
         menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
       });
     });
+
+    // Animación suave al aparecer secciones
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
 </body>
 </html>
