@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jarvis Bots — Tu asistente inteligente para Discord</title>
+  <title>Jarvis Bot — Tu asistente inteligente para Discord</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -15,43 +15,65 @@
   <!-- Barra de navegación -->
   <header class="navbar">
     <div class="nav-container">
-      <a href="#" class="brand">
+      <a href="#inicio" class="brand">
         <div class="brand-icon">
           <i class="fa-solid fa-robot"></i>
         </div>
-        <span>Jarvis Bots</span>
+        <span>Jarvis Bot</span>
       </a>
+
+      <!-- Botón menú móvil -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
 
       <nav class="nav-links" id="navLinks">
         <a href="#inicio" class="nav-item active"><i class="fa-solid fa-house"></i> Inicio</a>
         <a href="#funciones" class="nav-item"><i class="fa-solid fa-terminal"></i> Comandos</a>
-        <a href="#soporte" class="nav-item"><i class="fa-solid fa-headset"></i> Soporte</a>
-        <a href="#invitar" class="nav-item"><i class="fa-solid fa-link"></i> Invitar</a>
-      </nav>
+        <a href="https://discord.gg/Pf8ujnPgMc" target="_blank" rel="noopener noreferrer" class="nav-item"><i class="fa-solid fa-headset"></i> Soporte</a>
+        <a href="https://discord.com/oauth2/authorize?client_id=1584582549244616967&permissions=964220541952&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener noreferrer" class="nav-item"><i class="fa-solid fa-link"></i> Invitar</a>
+        
+        <!-- Menú desplegable de Políticas -->
+        <div class="dropdown">
+          <button class="nav-item dropdown-btn" id="policiesBtn" type="button" aria-expanded="false">
+            <i class="fa-solid fa-file-shield"></i> Políticas <i class="fa-solid fa-chevron-down chevron-small"></i>
+          </button>
+          <div class="dropdown-menu" id="policiesMenu">
+            <a href="https://gensoul408-ux.github.io/Jarvis-Bot-Terms/privacidad.html" target="_blank" rel="noopener noreferrer">
+              <i class="fa-solid fa-lock"></i> Política de Privacidad
+            </a>
+            <a href="https://gensoul408-ux.github.io/Jarvis-Bot-Terms/terminos.html" target="_blank" rel="noopener noreferrer">
+              <i class="fa-solid fa-scale-balanced"></i> Condiciones del Servicio
+            </a>
+          </div>
+        </div>
 
-      <a href="https://discord.com" target="_blank" class="btn-nav">
-        <i class="fa-brands fa-discord"></i> Añadir al servidor
-      </a>
+        <a href="https://discord.com/oauth2/authorize?client_id=1584582549244616967&permissions=964220541952&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener noreferrer" class="btn-nav">
+          <i class="fa-brands fa-discord"></i> Añadir al servidor
+        </a>
+      </nav>
     </div>
   </header>
 
   <!-- Sección principal (Hero) -->
   <main id="inicio" class="hero">
-    <div class="hero-content">
+    <section class="hero-content">
       <div class="hero-text">
-        <h1>Jarvis <span class="highlight">Bots</span></h1>
+        <div class="status-badge">
+          <span class="dot"></span> Asistente inteligente para Discord
+        </div>
+        <h1>Jarvis <span class="highlight">Bot</span></h1>
         <p class="subtitle">
-          Tu asistente inteligente para Discord.<br>
-          Pregunta, conversa y genera audios usando 
+          Pregunta, conversa y genera audios directamente en tu servidor usando 
           <span class="code-pill">Jarv <span class="highlight">ask.</span></span>
         </p>
 
         <div class="hero-buttons">
-          <a href="https://discord.com" target="_blank" class="btn-primary">
-            <i class="fa-brands fa-discord"></i> Añadir al servidor <i class="fa-solid fa-chevron-right arrow-icon"></i>
+          <a href="https://discord.com/oauth2/authorize?client_id=1584582549244616967&permissions=964220541952&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            <i class="fa-brands fa-discord"></i> Invitar a Jarvis Bot <i class="fa-solid fa-arrow-right arrow-icon"></i>
           </a>
           <a href="#funciones" class="btn-secondary">
-            <i class="fa-solid fa-book-open"></i> Ver comandos
+            <i class="fa-solid fa-book-open"></i> Ver funciones
           </a>
         </div>
       </div>
@@ -80,45 +102,131 @@
           <i class="fa-solid fa-star spark spark-3"></i>
         </div>
       </div>
-    </div>
+    </section>
 
     <!-- Tarjetas de características -->
-    <section id="funciones" class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
-        <h3>Respuestas rápidas</h3>
-        <p>Obtén respuestas al instante.</p>
+    <section id="funciones" class="features-section">
+      <div class="section-header">
+        <h2>Todo lo que tu servidor necesita</h2>
+        <p>Diseñado para responder rápido, sonar claro y mantenerse estable.</p>
       </div>
 
-      <div class="feature-card">
-        <div class="feature-icon"><i class="fa-solid fa-wave-square"></i></div>
-        <h3>Genera audios</h3>
-        <p>Convierte mensajes en audio.</p>
-      </div>
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+          <h3>Respuestas rápidas</h3>
+          <p>Obtén respuestas al instante sin interrumpir la conversación.</p>
+        </article>
 
-      <div class="feature-card">
-        <div class="feature-icon"><i class="fa-solid fa-gear"></i></div>
-        <h3>Fácil de usar</h3>
-        <p>Configura y disfruta sin complicaciones.</p>
-      </div>
+        <article class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-wave-square"></i></div>
+          <h3>Genera audios</h3>
+          <p>Convierte mensajes de texto en audio con claridad.</p>
+        </article>
 
-      <div class="feature-card">
-        <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
-        <h3>Seguro y confiable</h3>
-        <p>Tu servidor en buenas manos.</p>
+        <article class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-gear"></i></div>
+          <h3>Fácil de usar</h3>
+          <p>Configura y disfruta sin complicaciones en cualquier canal.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>Seguro y confiable</h3>
+          <p>Tu servidor en buenas manos con permisos claros y transparentes.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sección de políticas en página principal -->
+    <section id="politicas" class="policies-section">
+      <div class="policies-card">
+        <div class="policies-info">
+          <h3>Transparencia y términos</h3>
+          <p>Consulta cómo funciona Jarvis Bot y el uso de la información en nuestros documentos oficiales.</p>
+        </div>
+        <div class="policies-actions">
+          <a href="https://gensoul408-ux.github.io/Jarvis-Bot-Terms/privacidad.html" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            <i class="fa-solid fa-lock"></i> Política de Privacidad
+          </a>
+          <a href="https://gensoul408-ux.github.io/Jarvis-Bot-Terms/terminos.html" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            <i class="fa-solid fa-scale-balanced"></i> Condiciones del Servicio
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
   <!-- Pie de página -->
   <footer class="footer">
-    <div class="footer-divider">
-      <span class="line"></span>
-      <i class="fa-solid fa-star"></i>
-      <span class="line"></span>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="brand">
+          <div class="brand-icon small">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <span>Jarvis Bot</span>
+        </div>
+        <p>Hecho para la comunidad de Discord.</p>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>Enlaces</h4>
+        <ul>
+          <li><a href="https://discord.gg/Pf8ujnPgMc" target="_blank" rel="noopener noreferrer">Support Server</a></li>
+          <li><a href="https://discord.com/oauth2/authorize?client_id=1584582549244616967&permissions=964220541952&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener noreferrer">Invitar a Jarvis Bot</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="https://gensoul408-ux.github.io/Jarvis-Bot-Terms/privacidad.html" target="_blank" rel="noopener noreferrer">Política de Privacidad</a></li>
+          <li><a href="https://gensoul408-ux.github.io/Jarvis-Bot-Terms/terminos.html" target="_blank" rel="noopener noreferrer">Condiciones del Servicio</a></li>
+        </ul>
+      </div>
     </div>
-    <p>Jarvis Bots &bull; Hecho para la comunidad de Discord</p>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Jarvis Bot. Todos los derechos reservados.</p>
+    </div>
   </footer>
 
+  <script>
+    // Menú móvil
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const policiesBtn = document.getElementById('policiesBtn');
+    const policiesMenu = document.getElementById('policiesMenu');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', isOpen);
+      menuToggle.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    // Menú desplegable de Políticas
+    policiesBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = policiesMenu.classList.toggle('show');
+      policiesBtn.setAttribute('aria-expanded', isOpen);
+    });
+
+    document.addEventListener('click', () => {
+      policiesMenu.classList.remove('show');
+      policiesBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    // Cerrar menú móvil al tocar un enlace
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+  </script>
 </body>
 </html>
