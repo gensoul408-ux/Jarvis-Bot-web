@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jarvis Bots — Tu asistente inteligente para Discord</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Barra de navegación -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <span>Jarvis Bots</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#inicio" class="nav-item active"><i class="fa-solid fa-house"></i> Inicio</a>
+        <a href="#funciones" class="nav-item"><i class="fa-solid fa-terminal"></i> Comandos</a>
+        <a href="#soporte" class="nav-item"><i class="fa-solid fa-headset"></i> Soporte</a>
+        <a href="#invitar" class="nav-item"><i class="fa-solid fa-link"></i> Invitar</a>
+      </nav>
+
+      <a href="https://discord.com" target="_blank" class="btn-nav">
+        <i class="fa-brands fa-discord"></i> Añadir al servidor
+      </a>
+    </div>
+  </header>
+
+  <!-- Sección principal (Hero) -->
+  <main id="inicio" class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>Jarvis <span class="highlight">Bots</span></h1>
+        <p class="subtitle">
+          Tu asistente inteligente para Discord.<br>
+          Pregunta, conversa y genera audios usando 
+          <span class="code-pill">Jarv <span class="highlight">ask.</span></span>
+        </p>
+
+        <div class="hero-buttons">
+          <a href="https://discord.com" target="_blank" class="btn-primary">
+            <i class="fa-brands fa-discord"></i> Añadir al servidor <i class="fa-solid fa-chevron-right arrow-icon"></i>
+          </a>
+          <a href="#funciones" class="btn-secondary">
+            <i class="fa-solid fa-book-open"></i> Ver comandos
+          </a>
+        </div>
+      </div>
+
+      <!-- Ilustración del bot -->
+      <div class="hero-visual">
+        <div class="glow-circle"></div>
+        <div class="bot-bubble">
+          <div class="orbit"></div>
+          <div class="signal-waves">
+            <span></span>
+            <span></span>
+          </div>
+          <div class="bot-face">
+            <div class="antenna left"></div>
+            <div class="antenna right"></div>
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+            <div class="eyes">
+              <span class="eye"></span>
+              <span class="eye"></span>
+            </div>
+          </div>
+          <i class="fa-solid fa-star spark spark-1"></i>
+          <i class="fa-solid fa-star spark spark-2"></i>
+          <i class="fa-solid fa-star spark spark-3"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tarjetas de características -->
+    <section id="funciones" class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+        <h3>Respuestas rápidas</h3>
+        <p>Obtén respuestas al instante.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-wave-square"></i></div>
+        <h3>Genera audios</h3>
+        <p>Convierte mensajes en audio.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-gear"></i></div>
+        <h3>Fácil de usar</h3>
+        <p>Configura y disfruta sin complicaciones.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Seguro y confiable</h3>
+        <p>Tu servidor en buenas manos.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="footer">
+    <div class="footer-divider">
+      <span class="line"></span>
+      <i class="fa-solid fa-star"></i>
+      <span class="line"></span>
+    </div>
+    <p>Jarvis Bots &bull; Hecho para la comunidad de Discord</p>
+  </footer>
+
+</body>
+</html>
