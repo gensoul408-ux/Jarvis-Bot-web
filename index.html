@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jarvis Bot — Tu asistente inteligente para Discord</title>
+  <title>Jarvis.gg — Tu asistente inteligente en Discord</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -16,151 +16,164 @@
   <header class="navbar">
     <div class="nav-container">
       <a href="#inicio" class="brand">
-        <div class="brand-icon">
+        <div class="brand-hex">
           <i class="fa-solid fa-robot"></i>
         </div>
-        <span>Jarvis Bot</span>
+        <span>Jarvis.gg</span>
       </a>
 
-      <!-- Botón hamburguesa para móviles -->
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
         <i class="fa-solid fa-bars"></i>
       </button>
 
       <nav class="nav-links" id="navLinks">
-        <a href="#inicio" class="nav-item active"><i class="fa-solid fa-house"></i> Inicio</a>
-        <a href="#funciones" class="nav-item"><i class="fa-solid fa-terminal"></i> Comandos</a>
-        <a href="https://discord.gg/Pf8ujnPgMc" target="_blank" rel="noopener noreferrer" class="nav-item"><i class="fa-solid fa-headset"></i> Soporte</a>
-        <a href="https://discord.com/oauth2/authorize?client_id=1584582549244616967&permissions=964220541952&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener noreferrer" class="nav-item"><i class="fa-solid fa-link"></i> Invitar</a>
-
-        <!-- Menú desplegable de Políticas -->
-        <div class="dropdown">
-          <button class="nav-item dropdown-btn" id="policiesBtn" type="button" aria-expanded="false">
-            <i class="fa-solid fa-file-shield"></i> Políticas <i class="fa-solid fa-chevron-down chevron-small"></i>
-          </button>
-          <div class="dropdown-menu" id="policiesMenu">
-            <a href="https://gensoul408-ux.github.io/Jarvis-Bot-Terms/privacidad.html" target="_blank" rel="noopener noreferrer">
-              <i class="fa-solid fa-lock"></i> Política de Privacidad
-            </a>
-            <a href="https://gensoul408-ux.github.io/Jarvis-Bot-Terms/terminos.html" target="_blank" rel="noopener noreferrer">
-              <i class="fa-solid fa-scale-balanced"></i> Condiciones del Servicio
-            </a>
-          </div>
-        </div>
-
+        <a href="#inicio" class="nav-item active">Inicio</a>
+        <a href="#caracteristicas" class="nav-item">Características</a>
+        <a href="#comandos" class="nav-item">Comandos</a>
+        <a href="https://discord.gg/Pf8ujnPgMc" target="_blank" rel="noopener noreferrer" class="nav-item">Soporte</a>
         <a href="https://discord.com/oauth2/authorize?client_id=1584582549244616967&permissions=964220541952&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener noreferrer" class="btn-nav">
-          <i class="fa-brands fa-discord"></i> Añadir al servidor
+          <i class="fa-brands fa-discord"></i> Añadir a Discord
         </a>
       </nav>
     </div>
   </header>
 
-  <!-- Contenido principal -->
-  <main id="inicio" class="hero">
-    <section class="hero-content reveal">
-      <div class="hero-text">
-        <div class="status-badge">
-          <span class="dot"></span> Asistente inteligente para Discord
-        </div>
-        <h1>Jarvis <span class="highlight">Bot</span></h1>
-        <p class="subtitle">
-          Pregunta, conversa y genera audios directamente en tu servidor usando 
-          <span class="code-pill">Jarv <span class="highlight">ask.</span></span>
-        </p>
+  <main id="inicio">
+    <!-- Sección Hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1>Tu asistente inteligente,<br><span class="purple-text">siempre a tu alcance.</span></h1>
+          <p class="subtitle">
+            Conversaciones, ayuda, imágenes y mucho más.<br>
+            Jarvis.gg está aquí para hacer tu experiencia en Discord más dinámica e interesante.
+          </p>
 
-        <div class="hero-buttons">
-          <a href="https://discord.com/oauth2/authorize?client_id=1584582549244616967&permissions=964220541952&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener noreferrer" class="btn-primary">
-            <i class="fa-brands fa-discord"></i> Invitar a Jarvis Bot <i class="fa-solid fa-arrow-right arrow-icon"></i>
-          </a>
-          <a href="#funciones" class="btn-secondary">
-            <i class="fa-solid fa-book-open"></i> Ver funciones
-          </a>
+          <div class="hero-buttons">
+            <a href="https://discord.com/oauth2/authorize?client_id=1584582549244616967&permissions=964220541952&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              <i class="fa-brands fa-discord"></i> Añadir a Discord <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#caracteristicas" class="btn-outline">
+              Conocer más <i class="fa-solid fa-arrow-down"></i>
+            </a>
+          </div>
         </div>
-      </div>
 
-      <!-- Ilustración animada del robot -->
-      <div class="hero-visual">
-        <div class="glow-circle"></div>
-        <div class="bot-float">
-          <div class="bot-bubble">
-            <div class="orbit"></div>
-            <div class="signal-waves">
-              <span></span>
-              <span></span>
-            </div>
-            <div class="bot-face">
-              <div class="antenna left"></div>
-              <div class="antenna right"></div>
-              <div class="ear left"></div>
-              <div class="ear right"></div>
-              <div class="eyes">
-                <span class="eye"></span>
-                <span class="eye"></span>
+        <!-- Tarjeta estilo mensaje de Discord -->
+        <div class="hero-visual">
+          <div class="discord-card">
+            <div class="discord-header">
+              <div class="brand-hex md">
+                <i class="fa-solid fa-robot"></i>
+              </div>
+              <div class="discord-meta">
+                <div class="discord-name-row">
+                  <span class="discord-name">Jarvis.gg</span>
+                  <span class="app-badge">APP</span>
+                  <span class="discord-time">Hoy 15:24</span>
+                </div>
+                <p class="discord-msg">¡Hola! ¿En qué puedo ayudarte?</p>
               </div>
             </div>
-            <i class="fa-solid fa-star spark spark-1"></i>
-            <i class="fa-solid fa-star spark spark-2"></i>
-            <i class="fa-solid fa-star spark spark-3"></i>
+            <div class="discord-typing">
+              <div class="mini-bot"><i class="fa-solid fa-robot"></i></div>
+              <div class="typing-dots">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
           </div>
+          <i class="fa-solid fa-star spark s1"></i>
+          <i class="fa-solid fa-star spark s2"></i>
+          <i class="fa-solid fa-star spark s3"></i>
         </div>
       </div>
     </section>
 
-    <!-- Tarjetas de características -->
-    <section id="funciones" class="features-section reveal">
-      <div class="section-header">
-        <h2>Todo lo que tu servidor necesita</h2>
-        <p>Diseñado para responder rápido, sonar claro y mantenerse estable.</p>
-        <span class="header-line"></span>
-      </div>
+    <!-- Sección Características -->
+    <section id="caracteristicas" class="section-band">
+      <div class="container features-layout">
+        <div class="section-intro">
+          <div class="eyebrow"><i class="fa-solid fa-sparkles"></i> Características</div>
+          <h2>Todo lo que necesitas en <span class="purple-text">un solo bot</span></h2>
+          <p>Funciones potentes, personalizables y diseñadas para mejorar tu servidor.</p>
+          <a href="#comandos" class="btn-outline-sm">
+            Explorar características <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
 
-      <div class="features-grid">
-        <article class="feature-card">
-          <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
-          <h3>Respuestas rápidas</h3>
-          <p>Obtén respuestas al instante, sin interrumpir la conversación.</p>
-        </article>
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-comment-dots"></i></div>
+              <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <h3>AI Chat</h3>
+            <p>Conversaciones inteligentes y naturales.</p>
+          </article>
 
-        <article class="feature-card">
-          <div class="feature-icon"><i class="fa-solid fa-wave-square"></i></div>
-          <h3>Genera audios</h3>
-          <p>Convierte mensajes de texto en audio con claridad.</p>
-        </article>
+          <article class="feature-card">
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-image"></i></div>
+              <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <h3>AI Imagine</h3>
+            <p>Genera imágenes con IA de alta calidad.</p>
+          </article>
 
-        <article class="feature-card">
-          <div class="feature-icon"><i class="fa-solid fa-gear"></i></div>
-          <h3>Fácil de usar</h3>
-          <p>Configura y disfruta sin complicaciones en cualquier canal.</p>
-        </article>
+          <article class="feature-card">
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-sliders"></i></div>
+              <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <h3>Personalidades</h3>
+            <p>Configura cómo responde Jarvis.</p>
+          </article>
 
-        <article class="feature-card">
-          <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
-          <h3>Seguro y confiable</h3>
-          <p>Tu servidor en buenas manos, con permisos claros y transparentes.</p>
-        </article>
+          <article class="feature-card">
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-headphones"></i></div>
+              <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <h3>Auto Chat</h3>
+            <p>Conversaciones automáticas en tus canales.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="card-top">
+              <div class="card-icon"><i class="fa-solid fa-volume-high"></i></div>
+              <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <h3>Audio</h3>
+            <p>Respuestas mediante audio.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- Sección de transparencia y términos -->
-    <section id="politicas" class="policies-section reveal">
-      <div class="policies-card">
-        <div class="policies-main">
-          <div class="policies-icon">
-            <i class="fa-solid fa-shield-check"></i>
-            <i class="fa-solid fa-shield-halved"></i>
-          </div>
-          <div class="policies-info">
-            <h3>Transparencia y términos</h3>
-            <p>Consulta cómo funciona Jarvis Bot y el uso de la información en nuestros documentos oficiales.</p>
-          </div>
+    <!-- Sección Comandos -->
+    <section id="comandos" class="section-band commands-band">
+      <div class="container commands-layout">
+        <div class="section-intro">
+          <div class="eyebrow"><i class="fa-solid fa-terminal"></i> Comandos</div>
+          <h2>Consulta todos los comandos y sácale el <span class="purple-text">máximo provecho</span></h2>
+          <p>Encuentra rápidamente lo que necesitas.</p>
+          <a href="#comandos" class="btn-outline-sm">
+            Ver todos los comandos <i class="fa-solid fa-arrow-right"></i>
+          </a>
         </div>
-        <div class="policies-actions">
-          <a href="https://gensoul408-ux.github.io/Jarvis-Bot-Terms/privacidad.html" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-            <i class="fa-solid fa-lock"></i> Política de Privacidad
-          </a>
-          <a href="https://gensoul408-ux.github.io/Jarvis-Bot-Terms/terminos.html" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-            <i class="fa-solid fa-scale-balanced"></i> Condiciones del Servicio
-          </a>
+
+        <div class="commands-panel">
+          <div class="tabs" id="commandTabs">
+            <button class="tab active" data-cat="general">General</button>
+            <button class="tab" data-cat="ia">IA</button>
+            <button class="tab" data-cat="utilidad">Utilidad</button>
+            <button class="tab" data-cat="moderacion">Moderación</button>
+            <button class="tab" data-cat="diversion">Diversión</button>
+          </div>
+
+          <div class="command-list" id="commandList">
+            <!-- Se llena dinámicamente con JS -->
+          </div>
         </div>
       </div>
     </section>
@@ -168,67 +181,49 @@
 
   <!-- Pie de página -->
   <footer class="footer">
-    <div class="footer-container">
+    <div class="container footer-inner">
       <div class="footer-brand">
-        <a href="#inicio" class="brand">
-          <div class="brand-icon small">
-            <i class="fa-solid fa-robot"></i>
-          </div>
-          <span>Jarvis Bot</span>
-        </a>
-        <p>Hecho para la comunidad de Discord.</p>
+        <div class="brand-hex">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <div>
+          <strong>Jarvis.gg</strong>
+          <span>Inteligencia Artificial en Discord.</span>
+        </div>
       </div>
 
-      <div class="footer-links-group">
-        <h4>Enlaces</h4>
-        <ul>
-          <li><a href="https://discord.gg/Pf8ujnPgMc" target="_blank" rel="noopener noreferrer">Support Server</a></li>
-          <li><a href="https://discord.com/oauth2/authorize?client_id=1584582549244616967&permissions=964220541952&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener noreferrer">Invitar a Jarvis Bot</a></li>
-        </ul>
+      <div class="footer-links">
+        <a href="https://discord.gg/Pf8ujnPgMc" target="_blank" rel="noopener noreferrer">Support Server <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        <a href="https://gensoul408-ux.github.io/Jarvis-Bot-Terms/terminos.html" target="_blank" rel="noopener noreferrer">Términos de servicio</a>
+        <a href="https://gensoul408-ux.github.io/Jarvis-Bot-Terms/privacidad.html" target="_blank" rel="noopener noreferrer">Política de privacidad</a>
       </div>
 
-      <div class="footer-links-group">
-        <h4>Legal</h4>
-        <ul>
-          <li><a href="https://gensoul408-ux.github.io/Jarvis-Bot-Terms/privacidad.html" target="_blank" rel="noopener noreferrer">Política de Privacidad</a></li>
-          <li><a href="https://gensoul408-ux.github.io/Jarvis-Bot-Terms/terminos.html" target="_blank" rel="noopener noreferrer">Condiciones del Servicio</a></li>
-        </ul>
+      <div class="footer-right">
+        <div class="status-pill">
+          <span class="status-dot"></span> Bot en línea
+        </div>
+        <div class="social-icons">
+          <a href="https://discord.gg/Pf8ujnPgMc" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+          <a href="https://github.com/gensoul408-ux/Jarvis-Bot-web" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="#inicio" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
       </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p>&copy; 2026 Jarvis Bot. Todos los derechos reservados.</p>
     </div>
   </footer>
 
   <script>
+    // Menú móvil
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
-    const policiesBtn = document.getElementById('policiesBtn');
-    const policiesMenu = document.getElementById('policiesMenu');
 
-    // Menú hamburguesa móvil
     menuToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', isOpen);
-      menuToggle.innerHTML = isOpen
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', open);
+      menuToggle.innerHTML = open
         ? '<i class="fa-solid fa-xmark"></i>'
         : '<i class="fa-solid fa-bars"></i>';
     });
 
-    // Desplegable de Políticas
-    policiesBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = policiesMenu.classList.toggle('show');
-      policiesBtn.setAttribute('aria-expanded', isOpen);
-    });
-
-    document.addEventListener('click', () => {
-      policiesMenu.classList.remove('show');
-      policiesBtn.setAttribute('aria-expanded', 'false');
-    });
-
-    // Cerrar menú móvil al tocar un enlace
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         navLinks.classList.remove('open');
@@ -237,17 +232,56 @@
       });
     });
 
-    // Animación suave al aparecer secciones
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
+    // Comandos por categoría
+    const commandsData = {
+      general: [
+        { cmd: '/help', desc: 'Muestra la lista de comandos disponibles.' },
+        { cmd: '/imagine prompt', desc: 'Genera imágenes con un prompt personalizado.' },
+        { cmd: '/config', desc: 'Personaliza la configuración del bot.' }
+      ],
+      ia: [
+        { cmd: '/ask pregunta', desc: 'Haz una pregunta rápida a Jarvis.gg.' },
+        { cmd: '/imagine prompt', desc: 'Crea imágenes a partir de texto con IA.' },
+        { cmd: '/persona', desc: 'Cambia la personalidad de respuesta del bot.' }
+      ],
+      utilidad: [
+        { cmd: '/audio texto', desc: 'Convierte un mensaje de texto en audio.' },
+        { cmd: '/autochat', desc: 'Activa o desactiva respuestas automáticas en un canal.' },
+        { cmd: '/ping', desc: 'Comprueba la latencia y estado del bot.' }
+      ],
+      moderacion: [
+        { cmd: '/config canal', desc: 'Define en qué canales puede responder Jarvis.gg.' },
+        { cmd: '/limpiar', desc: 'Borra mensajes recientes de prueba en el canal.' }
+      ],
+      diversion: [
+        { cmd: '/chat', desc: 'Inicia una conversación dinámica con el bot.' },
+        { cmd: '/historia', desc: 'Pídele a la IA que invente una historia corta.' }
+      ]
+    };
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    const commandList = document.getElementById('commandList');
+    const tabs = document.querySelectorAll('.tab');
+
+    function renderCommands(category) {
+      const items = commandsData[category] || [];
+      commandList.innerHTML = items.map(item => `
+        <div class="command-row">
+          <span class="cmd-badge">${item.cmd}</span>
+          <span class="cmd-desc">${item.desc}</span>
+          <span class="cmd-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      `).join('');
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        renderCommands(tab.dataset.cat);
+      });
+    });
+
+    renderCommands('general');
   </script>
 </body>
 </html>
