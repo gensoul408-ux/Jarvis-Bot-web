@@ -108,7 +108,7 @@
               <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
             </div>
             <h3>AI Chat</h3>
-            <p>Conversaciones inteligentes y naturales.</p>
+            <p>Pregunta por texto o nota de voz con Jarv ask.</p>
           </article>
 
           <article class="feature-card">
@@ -117,7 +117,7 @@
               <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
             </div>
             <h3>AI Imagine</h3>
-            <p>Genera imágenes con IA de alta calidad.</p>
+            <p>Genera imágenes con Cloudflare.</p>
           </article>
 
           <article class="feature-card">
@@ -126,7 +126,7 @@
               <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
             </div>
             <h3>Personalidades</h3>
-            <p>Configura cómo responde Jarvis.</p>
+            <p>Personaliza el trato de Jarvis.gg con /config.</p>
           </article>
 
           <article class="feature-card">
@@ -135,7 +135,7 @@
               <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
             </div>
             <h3>Auto Chat</h3>
-            <p>Conversaciones automáticas en tus canales.</p>
+            <p>Canal automático de IA con /channel ai.</p>
           </article>
 
           <article class="feature-card">
@@ -143,8 +143,8 @@
               <div class="card-icon"><i class="fa-solid fa-volume-high"></i></div>
               <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
             </div>
-            <h3>Audio</h3>
-            <p>Respuestas mediante audio.</p>
+            <h3>Notas de voz</h3>
+            <p>Interactúa fácilmente por texto o audio.</p>
           </article>
         </div>
       </div>
@@ -164,11 +164,11 @@
 
         <div class="commands-panel">
           <div class="tabs" id="commandTabs">
-            <button class="tab active" data-cat="general">General</button>
-            <button class="tab" data-cat="ia">IA</button>
-            <button class="tab" data-cat="utilidad">Utilidad</button>
-            <button class="tab" data-cat="moderacion">Moderación</button>
-            <button class="tab" data-cat="diversion">Diversión</button>
+            <button class="tab active" data-cat="todos">Todos</button>
+            <button class="tab" data-cat="ia">IA y Voz</button>
+            <button class="tab" data-cat="imagenes">Imágenes</button>
+            <button class="tab" data-cat="config">Configuración</button>
+            <button class="tab" data-cat="info">Info</button>
           </div>
 
           <div class="command-list" id="commandList">
@@ -232,38 +232,20 @@
       });
     });
 
-    // Comandos por categoría
-    const commandsData = {
-      general: [
-        { cmd: '/help', desc: 'Muestra la lista de comandos disponibles.' },
-        { cmd: '/imagine prompt', desc: 'Genera imágenes con un prompt personalizado.' },
-        { cmd: '/config', desc: 'Personaliza la configuración del bot.' }
-      ],
-      ia: [
-        { cmd: '/ask pregunta', desc: 'Haz una pregunta rápida a Jarvis.gg.' },
-        { cmd: '/imagine prompt', desc: 'Crea imágenes a partir de texto con IA.' },
-        { cmd: '/persona', desc: 'Cambia la personalidad de respuesta del bot.' }
-      ],
-      utilidad: [
-        { cmd: '/audio texto', desc: 'Convierte un mensaje de texto en audio.' },
-        { cmd: '/autochat', desc: 'Activa o desactiva respuestas automáticas en un canal.' },
-        { cmd: '/ping', desc: 'Comprueba la latencia y estado del bot.' }
-      ],
-      moderacion: [
-        { cmd: '/config canal', desc: 'Define en qué canales puede responder Jarvis.gg.' },
-        { cmd: '/limpiar', desc: 'Borra mensajes recientes de prueba en el canal.' }
-      ],
-      diversion: [
-        { cmd: '/chat', desc: 'Inicia una conversación dinámica con el bot.' },
-        { cmd: '/historia', desc: 'Pídele a la IA que invente una historia corta.' }
-      ]
-    };
+    // Comandos reales de Jarvis.gg
+    const allCommands = [
+      { cmd: '/config', desc: 'Personaliza el trato de Jarvis.gg', cats: ['todos', 'config'] },
+      { cmd: '/botinfo', desc: 'Ver información de Jarvis.gg y comandos', cats: ['todos', 'info'] },
+      { cmd: '/imagine', desc: 'Genera imágenes con Cloudflare (Fundador: ∞ · Usuarios: 3/día)', cats: ['todos', 'imagenes'] },
+      { cmd: '/channel ai', desc: 'Configurar canal automático de IA (Admins)', cats: ['todos', 'config', 'ia'] },
+      { cmd: 'Jarv ask <pregunta>', desc: 'Preguntar por texto o nota de voz', cats: ['todos', 'ia'] }
+    ];
 
     const commandList = document.getElementById('commandList');
     const tabs = document.querySelectorAll('.tab');
 
     function renderCommands(category) {
-      const items = commandsData[category] || [];
+      const items = allCommands.filter(item => item.cats.includes(category));
       commandList.innerHTML = items.map(item => `
         <div class="command-row">
           <span class="cmd-badge">${item.cmd}</span>
@@ -281,7 +263,7 @@
       });
     });
 
-    renderCommands('general');
+    renderCommands('todos');
   </script>
 </body>
 </html>
