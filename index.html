@@ -12,17 +12,39 @@
 </head>
 <body class="locked">
 
-  <!-- Pantalla de inicio con botón Iniciar -->
+  <!-- Capa de rayos morados grandes cayendo en toda la web -->
+  <div class="lightning-layer" id="lightningLayer" aria-hidden="true"></div>
+
+  <!-- Pantalla de inicio mejorada con botón Iniciar -->
   <div class="start-gate" id="startGate">
+    <div class="start-glow"></div>
     <div class="start-card">
+      <div class="start-status">
+        <span class="status-dot"></span> Bot activo en Discord
+      </div>
+
       <div class="brand-hex lg">
         <i class="fa-solid fa-robot"></i>
       </div>
-      <h1>Jarvis.gg</h1>
-      <p>Presiona <strong>Iniciar</strong> para entrar a la página y probar el chat del bot.</p>
+
+      <h1>Jarvis<span class="purple-text">.gg</span></h1>
+      <p class="start-desc">
+        Tu asistente inteligente para Discord. Conversa, genera imágenes con IA y pregunta por voz o texto.
+      </p>
+
+      <div class="start-chips">
+        <span><i class="fa-solid fa-comment-dots"></i> AI Chat</span>
+        <span><i class="fa-solid fa-image"></i> AI Imagine</span>
+        <span><i class="fa-solid fa-microphone"></i> Voz</span>
+      </div>
+
       <button type="button" class="btn-primary start-btn" id="startBtn">
         <i class="fa-solid fa-play"></i> Iniciar
       </button>
+
+      <div class="start-footer-note">
+        Presiona para entrar a la web y probar el chat de Jarvis.gg
+      </div>
     </div>
   </div>
 
@@ -226,7 +248,7 @@
       </div>
     </footer>
 
-    <!-- Botón flotante y ventana de chat sencilla -->
+    <!-- Botón flotante y ventana de chat -->
     <button type="button" class="chat-fab" id="chatFab" aria-label="Abrir chat de Jarvis.gg">
       <i class="fa-solid fa-message"></i>
     </button>
@@ -244,12 +266,18 @@
 
       <div class="chat-messages" id="chatMessages">
         <div class="msg bot">
-          ¡Hola! Pregúntame de qué trata Jarvis.gg o qué comandos tiene (`/config`, `/botinfo`, `/imagine`, `/channel ai`, `Jarv ask`).
+          ¡Hola! Soy el asistente de información de Jarvis.gg. Pregúntame sobre sus comandos, cómo añadirlo, imágenes, voz, soporte o políticas.
         </div>
       </div>
 
+      <div class="quick-prompts" id="quickPrompts">
+        <button type="button" data-q="¿Qué comandos tiene Jarvis.gg?">Comandos</button>
+        <button type="button" data-q="¿Cómo funciona /imagine?">/imagine</button>
+        <button type="button" data-q="¿Cómo añado el bot?">Invitar</button>
+      </div>
+
       <form class="chat-form" id="chatForm">
-        <input type="text" id="chatInput" placeholder="Escribe tu pregunta sobre el bot..." autocomplete="off" required>
+        <input type="text" id="chatInput" placeholder="Pregunta sobre Jarvis.gg..." autocomplete="off" required>
         <button type="submit" aria-label="Enviar mensaje">
           <i class="fa-solid fa-paper-plane"></i>
         </button>
@@ -258,16 +286,53 @@
   </div>
 
   <script>
-    // Botón Iniciar para mostrar la página
+    // Generar bastantes rayos morados grandes cayendo por toda la web
+    const lightningLayer = document.getElementById('lightningLayer');
+    const boltCount = 22;
+
+    for (let i = 0; i < boltCount; i++) {
+      const bolt = document.createElement('div');
+      bolt.className = 'lightning-bolt';
+      const left = Math.round((i * (100 / boltCount)) + (Math.random() * 4 - 2));
+      const scale = (0.85 + Math.random() * 0.75).toFixed(2);
+      const duration = (1.6 + Math.random() * 2.2).toFixed(2) + 's';
+      const delay = (Math.random() * 3.5).toFixed(2) + 's';
+      const opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+
+      bolt.style.left = `${Math.max(1, Math.min(96, left))}%`;
+      bolt.style.setProperty('--bolt-scale', scale);
+      bolt.style.setProperty('--bolt-opacity', opacity);
+      bolt.style.animationDuration = duration;
+      bolt.style.animationDelay = delay;
+
+      bolt.innerHTML = `
+        <svg viewBox="0 0 64 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M38 4L14 74H34L18 174L54 68H32L50 4H38Z" fill="url(#boltGrad)"/>
+          <defs>
+            <linearGradient id="boltGrad" x1="32" y1="4" x2="32" y2="174" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#e9d5ff"/>
+              <stop offset="45%" stop-color="#a855f7"/>
+              <stop offset="100%" stop-color="#6d28d9" stop-opacity="0.15"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      `;
+      lightningLayer.appendChild(bolt);
+    }
+
+    // Botón Iniciar con transición suave
     const startGate = document.getElementById('startGate');
     const startBtn = document.getElementById('startBtn');
     const siteContent = document.getElementById('siteContent');
 
     startBtn.addEventListener('click', () => {
+      startGate.classList.add('fade-out');
       document.body.classList.remove('locked');
       siteContent.classList.add('active');
       siteContent.setAttribute('aria-hidden', 'false');
-      startGate.classList.add('hidden');
+      setTimeout(() => {
+        startGate.classList.add('hidden');
+      }, 360);
     });
 
     // Menú móvil
@@ -323,7 +388,7 @@
 
     renderCommands('todos');
 
-    // Chat sencillo sobre Jarvis.gg
+    // Chat especializado en Jarvis.gg
     const chatFab = document.getElementById('chatFab');
     const chatWidget = document.getElementById('chatWidget');
     const chatClose = document.getElementById('chatClose');
@@ -332,17 +397,25 @@
     const chatForm = document.getElementById('chatForm');
     const chatInput = document.getElementById('chatInput');
     const chatMessages = document.getElementById('chatMessages');
+    const quickPrompts = document.getElementById('quickPrompts');
 
-    // Coloca aquí tu clave/token de API solo si pruebas en local; evita subir secretos a repositorios públicos.
+    // Deja esto vacío en repositorios públicos para no exponer claves.
     const BOT_API_TOKEN = '';
 
-    const BOT_CONTEXT = `Eres el asistente de la web de Jarvis.gg, un bot inteligente para Discord.
-Responde de forma breve, clara y útil en español solo sobre de qué trata Jarvis.gg y sus funciones:
-- /config: Personaliza el trato de Jarvis.gg.
-- /botinfo: Ver información de Jarvis.gg y comandos.
-- /imagine: Genera imágenes con Cloudflare (Fundador: ∞ · Usuarios: 3/día).
-- /channel ai: Configurar canal automático de IA (Admins).
-- Jarv ask <pregunta>: Preguntar por texto o nota de voz.`;
+    const BOT_CONTEXT = `Eres el asistente oficial de información de Jarvis.gg, un bot inteligente para Discord.
+Responde en español, de forma breve, clara y amable, solo sobre Jarvis.gg.
+Datos confirmados:
+- Nombre: Jarvis.gg
+- Comandos:
+  * /config: Personaliza el trato de Jarvis.gg.
+  * /botinfo: Ver información de Jarvis.gg y comandos.
+  * /imagine: Genera imágenes con Cloudflare (Fundador: ∞ · Usuarios: 3/día).
+  * /channel ai: Configurar canal automático de IA (solo Admins).
+  * Jarv ask <pregunta>: Preguntar por texto o nota de voz.
+- Soporte: https://discord.gg/Pf8ujnPgMc
+- Invitar: https://discord.com/oauth2/authorize?client_id=1584582549244616967&permissions=964220541952&integration_type=0&scope=bot+applications.commands
+- Privacidad: https://gensoul408-ux.github.io/Jarvis-Bot-Terms/privacidad.html
+- Términos: https://gensoul408-ux.github.io/Jarvis-Bot-Terms/terminos.html`;
 
     function toggleChat(forceOpen) {
       const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !chatWidget.classList.contains('open');
@@ -367,23 +440,49 @@ Responde de forma breve, clara y útil en español solo sobre de qué trata Jarv
       return div;
     }
 
-    function fallbackBotReply(question) {
+    function smartJarvisReply(question) {
       const q = question.toLowerCase();
-      if (q.includes('imagine') || q.includes('imagen')) {
-        return 'Con /imagine puedes generar imágenes con Cloudflare (Fundador: ∞ · Usuarios: 3/día).';
+
+      if (/(hola|buenas|hey|saludos|qué tal|que tal)/.test(q)) {
+        return '¡Hola! Puedo explicarte todo sobre Jarvis.gg: sus comandos (/config, /botinfo, /imagine, /channel ai, Jarv ask), cómo invitarlo, soporte y políticas.';
       }
-      if (q.includes('config') || q.includes('trato')) {
-        return 'Usa /config para personalizar el trato de Jarvis.gg y /channel ai si eres admin para configurar un canal automático de IA.';
+      if (/(comando|lista|funciones|qué hace|que hace|ayuda|help)/.test(q)) {
+        return 'Los comandos de Jarvis.gg son: /config (personaliza el trato), /botinfo (info y comandos), /imagine (imágenes con Cloudflare), /channel ai (canal automático de IA para Admins) y Jarv ask <pregunta> (texto o nota de voz).';
       }
-      if (q.includes('voz') || q.includes('audio') || q.includes('ask')) {
-        return 'Puedes usar Jarv ask <pregunta> para preguntar por texto o nota de voz.';
+      if (/(imagine|imagen|imágenes|imagenes|dibuj|cloudflare|límite|limite)/.test(q)) {
+        return 'Con /imagine puedes generar imágenes usando Cloudflare. Límite: Fundador ∞ (ilimitado) y Usuarios 3 imágenes por día.';
       }
-      return 'Jarvis.gg es un bot inteligente para Discord con /config, /botinfo, /imagine (Cloudflare), /channel ai y Jarv ask <pregunta> (texto o nota de voz).';
+      if (/(config|personalidad|trato|personaliz)/.test(q)) {
+        return 'Usa /config para personalizar el trato y la forma en que responde Jarvis.gg en tu servidor.';
+      }
+      if (/(channel|canal|auto|automático|automatico|admin)/.test(q)) {
+        return 'Con /channel ai (solo Admins) puedes configurar un canal automático de IA donde Jarvis.gg responde directamente.';
+      }
+      if (/(ask|voz|audio|nota de voz|pregunta|preguntar)/.test(q)) {
+        return 'Usa Jarv ask <pregunta> para hacer preguntas por texto o mediante nota de voz.';
+      }
+      if (/(botinfo|info|información|informacion)/.test(q)) {
+        return '/botinfo muestra la información general de Jarvis.gg y la lista de comandos.';
+      }
+      if (/(invit|añadir|anadir|agregar|link|enlace|discord|servidor)/.test(q)) {
+        return 'Puedes añadir Jarvis.gg a tu servidor desde el botón "Añadir a Discord" en la parte superior o entrando a https://discord.gg/Pf8ujnPgMc si necesitas soporte.';
+      }
+      if (/(soporte|support|error|problema|bug)/.test(q)) {
+        return 'Para soporte o dudas sobre Jarvis.gg, únete al Support Server: https://discord.gg/Pf8ujnPgMc';
+      }
+      if (/(privacidad|datos|término|termino|política|politica|legal|condicion)/.test(q)) {
+        return 'Puedes revisar las políticas oficiales aquí: Privacidad en https://gensoul408-ux.github.io/Jarvis-Bot-Terms/privacidad.html y Términos en https://gensoul408-ux.github.io/Jarvis-Bot-Terms/terminos.html';
+      }
+      if (/(qué es|que es|jarvis)/.test(q)) {
+        return 'Jarvis.gg es un bot inteligente para Discord que permite conversar por texto o nota de voz (Jarv ask), generar imágenes con Cloudflare (/imagine), personalizar su trato (/config) y activar un canal automático de IA (/channel ai).';
+      }
+
+      return 'Solo respondo dudas sobre Jarvis.gg. Puedes preguntarme qué hace el bot, sus comandos (/config, /botinfo, /imagine, /channel ai, Jarv ask), cómo añadirlo, soporte o políticas.';
     }
 
     async function askBotApi(question) {
       if (!BOT_API_TOKEN) {
-        return fallbackBotReply(question);
+        return smartJarvisReply(question);
       }
 
       try {
@@ -400,28 +499,33 @@ Responde de forma breve, clara y útil en español solo sobre de qué trata Jarv
           })
         });
 
-        if (!res.ok) {
-          return fallbackBotReply(question);
-        }
-
+        if (!res.ok) return smartJarvisReply(question);
         const data = await res.json();
-        return data.output_text || fallbackBotReply(question);
+        return data.output_text || smartJarvisReply(question);
       } catch (err) {
-        return fallbackBotReply(question);
+        return smartJarvisReply(question);
       }
+    }
+
+    async function sendQuestion(text) {
+      appendMessage(text, 'user');
+      chatInput.value = '';
+      const loadingMsg = appendMessage('Escribiendo...', 'bot');
+      const reply = await askBotApi(text);
+      loadingMsg.textContent = reply;
     }
 
     chatForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const text = chatInput.value.trim();
       if (!text) return;
+      await sendQuestion(text);
+    });
 
-      appendMessage(text, 'user');
-      chatInput.value = '';
-      const loadingMsg = appendMessage('Pensando...', 'bot');
-
-      const reply = await askBotApi(text);
-      loadingMsg.textContent = reply;
+    quickPrompts.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sendQuestion(btn.dataset.q);
+      });
     });
   </script>
 </body>

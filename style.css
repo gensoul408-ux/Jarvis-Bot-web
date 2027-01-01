@@ -912,3 +912,58 @@ body.locked {
     justify-content: center;
   }
 }
+
+/* Rayos morados grandes cayendo en el fondo */
+.lightning-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.lightning-bolt {
+  position: absolute;
+  top: -220px;
+  width: 68px;
+  height: 190px;
+  opacity: 0;
+  filter: drop-shadow(0 0 14px rgba(168, 85, 247, 0.75)) drop-shadow(0 0 28px rgba(124, 58, 237, 0.45));
+  animation: fallLightning linear infinite;
+}
+
+.lightning-bolt svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes fallLightning {
+  0% {
+    transform: translateY(-220px) scale(var(--bolt-scale, 1));
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--bolt-opacity, 0.7);
+  }
+  80% {
+    opacity: var(--bolt-opacity, 0.65);
+  }
+  100% {
+    transform: translateY(calc(100vh + 240px)) scale(var(--bolt-scale, 1));
+    opacity: 0;
+  }
+}
+
+.start-gate,
+.site-content {
+  position: relative;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightning-bolt {
+    animation: none;
+    display: none;
+  }
+}
